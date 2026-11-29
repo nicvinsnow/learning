@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f1f1f; --muted: #6b6b6b; --rule: #e2dfd8; --accent: #8a3b12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --fg: #e8e6e1; --muted: #9a978f; --rule: #2e2d2a; --accent: #e39a6c; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 18px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 16px 80px; }
+  h1 { font-weight: normal; font-size: 2.2rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 40px; font-style: italic; }
+  section { border-top: 1px solid var(--rule); padding: 24px 0; }
+  h2 { font-weight: normal; font-size: 1.4rem; margin: 0 0 12px; text-transform: capitalize; }
+  h3 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; font-family: system-ui, sans-serif; }
+  ol, ul { margin: 0; padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .new { font: .7rem system-ui, sans-serif; color: var(--bg); background: var(--accent); padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: 2px; }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Learning</h1>
+  <p class="sub">One folder per topic. Lessons, newest marked.</p>
+
+  <!-- TOPICS:START -->
+  <section>
+    <p class="empty">No topics yet. Start a session and pick something to learn.</p>
+  </section>
+  <!--
+    Template for each topic (Claude keeps this list up to date at wrap-up):
+    <section>
+      <h2><a href="spanish/">Spanish</a></h2>
+      <h3>Lessons</h3>
+      <ol>
+        <li><a href="spanish/lessons/0001-greetings.html">Greetings</a></li>
+        <li><a href="spanish/lessons/0002-numbers.html">Numbers</a><span class="new">newest</span></li>
+      </ol>
+      <h3>Reference</h3>
+      <ul><li><a href="spanish/reference/glossary.html">Glossary</a></li></ul>
+    </section>
+  -->
+  <!-- TOPICS:END -->
+</main>
+</body>
+</html>
