@@ -75,12 +75,15 @@
 <p>For an airliner wing, Re is in the millions or more. Viscosity matters only in thin boundary layers near the surface, and the nonlinear convective term rules everywhere else. That is your old boundary-layer intuition from aero, and it is exactly where the difficulty lies.<sup class="cite"><a href="#s3">3</a></sup></p>
 <p>Two relatives you'll meet in papers:</p>
 <ul>
-  <li><b>Euler equations</b>: drop the viscous term entirely (<i>ν</i> = 0). Much of the recent blow-up work, including the AI-assisted search, targets Euler first.<sup class="cite"><a href="#s4">4</a></sup><sup class="cite"><a href="#s5">5</a></sup></li>
+  <li><b>Euler equations</b>: drop the viscous term entirely (<i>ν</i> = 0). Much of the recent blow-up work, including the AI-assisted searches, started with Euler.<sup class="cite"><a href="#s4">4</a></sup><sup class="cite"><a href="#s5">5</a></sup></li>
   <li><b>Stokes equations</b>: drop the convective term. They are linear and well understood, and they describe very slow, very viscous flow.</li>
 </ul>
 
 <h2>3 · The million-dollar question, in one sentence</h2>
-<p>Start in 3D with a smooth, finite-energy initial velocity field. Does the solution stay smooth forever, or can it develop a <b>singularity</b> (blow up) in finite time? Nobody has proved either answer for the Clay Institute's version of the problem.<sup class="cite"><a href="#s2">2</a></sup> The tug-of-war: the <span class="c2">convective term</span> can concentrate and amplify velocity gradients, while the <span class="c4">viscous term</span> smooths them out. Who wins at small scales is the whole game.</p>
+<p>Start in 3D with a smooth, finite-energy initial velocity field. Does the solution stay smooth forever, or can it develop a <b>singularity</b> (blow up) in finite time? For a quarter of a century nobody could prove either answer for the Clay Institute's version of the problem.<sup class="cite"><a href="#s2">2</a></sup> The tug-of-war: the <span class="c2">convective term</span> can concentrate and amplify velocity gradients, while the <span class="c4">viscous term</span> smooths them out. Who wins at small scales is the whole game.</p>
+<div class="box">
+  <p><b>Breaking news, still unsettled.</b> On 8 September 2026, OpenAI announced that about 10,000 AI agents had produced a proof that 3D Navier-Stokes <i>can</i> blow up, with a smooth <span class="c5">force term</span>, and that the proof had been checked in the Lean proof language.<sup class="cite"><a href="#s6">6</a></sup> Clay's "blow-up" version of the problem does allow a smooth force,<sup class="cite"><a href="#s2">2</a></sup> so this targets the real prize. However, as of October 2026 the Clay Institute was still reviewing it. Experts say the 166-page proof is hard for humans to follow, and there is a priority dispute with Buckmaster and Alpöge.<sup class="cite"><a href="#s7">7</a></sup> We'll take it apart properly in a later lesson.</p>
+</div>
 <p class="meta">Your next lessons split from here: AI as a fast <i>approximate solver</i> of this equation, versus AI as a <i>research tool</i> for finding singularities. Keep the two apart. They answer completely different questions.</p>
 
 <h2>4 · Check yourself</h2>
@@ -182,8 +185,10 @@
   <li id="s1">C. Wassgren, <a href="https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/IntroductionToNavierStokes_LectureNotes.pdf">Introduction to the Navier-Stokes equations</a>, Purdue ME 308 lecture notes.</li>
   <li id="s2">C. Fefferman, <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Existence and smoothness of the Navier-Stokes equation</a>, Clay Mathematics Institute official problem description.</li>
   <li id="s3">NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/BGH/nseqs.html">Navier-Stokes Equations</a>, Beginner's Guide to Aeronautics.</li>
-  <li id="s4">Google DeepMind and collaborators, <a href="https://arxiv.org/abs/2509.14185">Discovery of Unstable Singularities</a>, arXiv:2509.14185 (2025): AI-assisted search for singularities in Euler and related equations.</li>
+  <li id="s4">Y. Wang, M. Bennani, … C.-Y. Lai (22 authors; Google DeepMind with academic collaborators), <a href="https://arxiv.org/abs/2509.14185">Discovery of Unstable Singularities</a>, arXiv:2509.14185 (Sept 2025): neural-network search for unstable singularities in 3D Euler (with boundary) and related equations.</li>
   <li id="s5">Quanta Magazine, <a href="https://www.quantamagazine.org/computer-helps-prove-long-sought-fluid-equation-singularity-20221116/">Computer helps prove long-sought fluid equation singularity</a> (2022): Hou and Chen's result on the 3D Euler equations.</li>
+  <li id="s6">K. Kakaes, <a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/">AI Has Solved One of Math's $1 Million Millennium Prize Problems</a>, Quanta Magazine, 8 Sept 2026.</li>
+  <li id="s7">M. Uth, <a href="https://the-decoder.com/mathematicians-say-openai-doesnt-understand-its-own-navier-stokes-proof/">Mathematicians say OpenAI doesn't understand its own Navier-Stokes proof</a>, The Decoder, 17 Oct 2026.</li>
 </ol>
 </main>
 <script src="../assets/quiz.js"></script>
