@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navier-Stokes cheat sheet</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../../index.html">Home</a> · Navier-Stokes · Reference</nav>
+<h1>Navier-Stokes cheat sheet</h1>
+<p class="lede">Incompressible, constant-density, Newtonian fluid. Built up lesson by lesson.</p>
+
+<h2>The equations</h2>
+<div class="eq"><span class="m"><span class="c1">∂<span class="vec">u</span>/∂<i>t</i></span> + <span class="c2">(<span class="vec">u</span>·∇)<span class="vec">u</span></span> = <span class="c3">−∇<i>p</i>/<i>ρ</i></span> + <span class="c4"><i>ν</i>∇²<span class="vec">u</span></span> + <span class="c5"><span class="vec">f</span></span></span></div>
+<div class="eq"><span class="m">∇·<span class="vec">u</span> = 0</span></div>
+
+<div class="wide"><table>
+  <tr><th>Term</th><th>Name</th><th>Physical meaning</th></tr>
+  <tr><td class="m c1">∂<span class="vec">u</span>/∂<i>t</i></td><td>Unsteady acceleration</td><td>Change in time at a fixed point; zero in steady flow</td></tr>
+  <tr><td class="m c2">(<span class="vec">u</span>·∇)<span class="vec">u</span></td><td>Convective acceleration</td><td>Change from being carried to where velocity differs. <b>Nonlinear</b>: the source of turbulence and of the blow-up question</td></tr>
+  <tr><td class="m c3">−∇<i>p</i>/<i>ρ</i></td><td>Pressure gradient</td><td>Push from high to low pressure; adjusts so that ∇·<b>u</b> = 0 holds</td></tr>
+  <tr><td class="m c4"><i>ν</i>∇²<span class="vec">u</span></td><td>Viscous diffusion</td><td>Friction smooths velocity differences; <i>ν</i> = <i>μ</i>/<i>ρ</i></td></tr>
+  <tr><td class="m c5"><span class="vec">f</span></td><td>Body force</td><td>Per unit mass, e.g. gravity; whether it's allowed matters in blow-up results</td></tr>
+  <tr><td class="m">∇·<span class="vec">u</span> = 0</td><td>Continuity</td><td>Inflow equals outflow everywhere: mass conservation</td></tr>
+</table></div>
+
+<h2>Operators</h2>
+<div class="wide"><table>
+  <tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr>
+  <tr><td class="m">∇<i>p</i></td><td>gradient</td><td>vector pointing in the direction of steepest increase</td></tr>
+  <tr><td class="m">∇·<span class="vec">u</span></td><td>divergence</td><td>net outflow per unit volume</td></tr>
+  <tr><td class="m">∇²<span class="vec">u</span></td><td>Laplacian</td><td>difference from the local neighbourhood average</td></tr>
+</table></div>
+
+<h2>Reynolds number</h2>
+<p class="m">Re = <i>UL</i>/<i>ν</i> = inertia / viscous</p>
+<p>Low Re: viscosity dominates, smooth (laminar) flow. High Re (aircraft ~10⁶–10⁸): convection dominates, viscosity matters only in boundary layers, and turbulence is likely.</p>
+
+<h2>Family of equations</h2>
+<div class="wide"><table>
+  <tr><th>Equations</th><th>Keep</th><th>Drop</th><th>Note</th></tr>
+  <tr><td>Navier-Stokes</td><td>all terms</td><td>none</td><td>Clay Millennium Prize problem (3D)</td></tr>
+  <tr><td>Euler</td><td>convective, pressure</td><td>viscous</td><td>Main testbed for blow-up research; Hou–Chen 2022, DeepMind 2025</td></tr>
+  <tr><td>Stokes</td><td>viscous, pressure</td><td>convective</td><td>Linear; very slow or very viscous flow</td></tr>
+</table></div>
+
+<h2>The Millennium Prize question</h2>
+<p>In 3D, starting from smooth, finite-energy initial data (in the main version: no forcing, on all of space or on a periodic box), do solutions stay smooth for all time, or can they blow up in finite time? A proof either way wins. <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Official statement (Fefferman)</a>.</p>
+
+<p class="meta">Lessons: <a href="../lessons/0001-reading-the-equation.html">1 · Reading the equation</a></p>
+</main>
+</body>
+</html>

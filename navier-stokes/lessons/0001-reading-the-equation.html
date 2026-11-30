@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the Navier-Stokes equation</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="crumbs"><a href="../../index.html">Home</a> · Navier-Stokes · Lesson 1</nav>
+
+<h1>Reading the Navier-Stokes equation, term by term</h1>
+<p class="lede">About 15 minutes. By the end, you'll be able to write the incompressible equations from memory and say what each term is doing physically.</p>
+
+<div class="box">
+  <p><b>Why this first?</b> Every AI-and-Navier-Stokes headline is really about a specific term in this equation. Neural solvers try to approximate it cheaply. The million-dollar question asks whether one term can make solutions blow up. You need the parts list before you can judge either kind of claim.</p>
+</div>
+
+<h2>1 · It's Newton's second law for a fluid parcel</h2>
+<p>Follow a tiny blob of fluid. Its mass times its acceleration equals the forces on it: pressure pushing on its faces, viscous friction from its neighbours, and body forces like gravity. Divide by density and you have the momentum equation.<sup class="cite"><a href="#s1">1</a></sup> Add one more equation that says the fluid can't be compressed, and you have the full incompressible system.<sup class="cite"><a href="#s2">2</a></sup></p>
+
+<p>Click each coloured term:</p>
+
+<div class="eq" aria-label="Momentum equation">
+  <button class="term c1" data-term="unsteady"><span class="frac"><span>∂<span class="vec">u</span></span><span>∂<i>t</i></span></span></button>
+  +
+  <button class="term c2" data-term="convective">(<span class="vec">u</span>·∇)<span class="vec">u</span></button>
+  =
+  <button class="term c3" data-term="pressure">−<span class="frac"><span>1</span><span><i>ρ</i></span></span>∇<i>p</i></button>
+  +
+  <button class="term c4" data-term="viscous"><i>ν</i>∇²<span class="vec">u</span></button>
+  +
+  <button class="term c5" data-term="force"><span class="vec">f</span></button>
+</div>
+<div class="eq" aria-label="Continuity equation">
+  <button class="term c2" data-term="continuity">∇·<span class="vec">u</span> = 0</button>
+</div>
+
+<div class="term-panel" data-term-panel aria-live="polite">
+  <p class="hint">Pick a term above to see what it means.</p>
+</div>
+
+<template data-term-text="unsteady">
+  <p><b class="c1">Unsteady (local) acceleration.</b> How fast the velocity changes with time at a fixed point. It is zero in steady flow, like a wing in a wind tunnel once things settle.</p>
+</template>
+<template data-term-text="convective">
+  <p><b class="c2">Convective acceleration.</b> A parcel speeds up or turns because the flow carries it somewhere the velocity is different, even if the flow is steady. Velocity multiplies its own gradient, so this term is <b>nonlinear</b>. It is the main reason the equations are hard. Turbulence and the open blow-up question both live here.</p>
+</template>
+<template data-term-text="pressure">
+  <p><b class="c3">Pressure gradient.</b> Fluid is pushed from high pressure towards low pressure, hence the minus sign. In incompressible flow, pressure has no equation of its own. It adjusts instantly so that the continuity equation stays true.</p>
+</template>
+<template data-term-text="viscous">
+  <p><b class="c4">Viscous diffusion.</b> Molecular friction smears out differences in velocity, the way heat diffuses. <i>ν</i> = <i>μ</i>/<i>ρ</i> is the kinematic viscosity, and ∇² (the Laplacian) measures how much a point differs from its neighbourhood average. This term smooths and damps the flow.</p>
+</template>
+<template data-term-text="force">
+  <p><b class="c5">Body force</b> per unit mass, e.g. gravity. Keep an eye on it: whether forcing is allowed (and how smooth it is) is exactly what separates different versions of the blow-up problem.</p>
+</template>
+<template data-term-text="continuity">
+  <p><b class="c2">Continuity (incompressibility).</b> The divergence of velocity is zero: as much fluid flows into any small volume as flows out. Mass conservation for a fluid of constant density.</p>
+</template>
+
+<h3>Symbols, quickly</h3>
+<div class="wide"><table>
+  <tr><th>Symbol</th><th>Read it as</th></tr>
+  <tr><td class="m"><span class="vec">u</span>(<span class="vec">x</span>, <i>t</i>)</td><td>velocity vector at each point and time</td></tr>
+  <tr><td class="m">∇<i>p</i></td><td>gradient: the direction in which pressure rises fastest</td></tr>
+  <tr><td class="m">∇·<span class="vec">u</span></td><td>divergence: net outflow from a point</td></tr>
+  <tr><td class="m">∇²<span class="vec">u</span></td><td>Laplacian: how a value differs from its neighbours' average</td></tr>
+</table></div>
+
+<h2>2 · One number decides which terms matter</h2>
+<p>Rescale everything by a typical speed <i>U</i> and length <i>L</i>. The viscous term then carries a factor of 1/Re, where</p>
+<div class="eq"><span class="m">Re = <span class="frac"><span><i>U L</i></span><span><i>ν</i></span></span> = <span class="frac"><span>inertia (convective)</span><span>viscous</span></span></span></div>
+<p>For an airliner wing, Re is in the millions or more. Viscosity matters only in thin boundary layers near the surface, and the nonlinear convective term rules everywhere else. That is your old boundary-layer intuition from aero, and it is exactly where the difficulty lies.<sup class="cite"><a href="#s3">3</a></sup></p>
+<p>Two relatives you'll meet in papers:</p>
+<ul>
+  <li><b>Euler equations</b>: drop the viscous term entirely (<i>ν</i> = 0). Much of the recent blow-up work, including the AI-assisted search, targets Euler first.<sup class="cite"><a href="#s4">4</a></sup><sup class="cite"><a href="#s5">5</a></sup></li>
+  <li><b>Stokes equations</b>: drop the convective term. They are linear and well understood, and they describe very slow, very viscous flow.</li>
+</ul>
+
+<h2>3 · The million-dollar question, in one sentence</h2>
+<p>Start in 3D with a smooth, finite-energy initial velocity field. Does the solution stay smooth forever, or can it develop a <b>singularity</b> (blow up) in finite time? Nobody has proved either answer for the Clay Institute's version of the problem.<sup class="cite"><a href="#s2">2</a></sup> The tug-of-war: the <span class="c2">convective term</span> can concentrate and amplify velocity gradients, while the <span class="c4">viscous term</span> smooths them out. Who wins at small scales is the whole game.</p>
+<p class="meta">Your next lessons split from here: AI as a fast <i>approximate solver</i> of this equation, versus AI as a <i>research tool</i> for finding singularities. Keep the two apart. They answer completely different questions.</p>
+
+<h2>4 · Check yourself</h2>
+<p class="meta">Answer from memory. No scrolling up.</p>
+
+<div class="quiz" data-answer="2">
+  <p class="q"><b>Q1</b>Which term makes the Navier-Stokes equations nonlinear?</p>
+  <div class="opts">
+    <button class="opt"><span class="m">∂<span class="vec">u</span>/∂<i>t</i></span></button>
+    <button class="opt"><span class="m"><i>ν</i>∇²<span class="vec">u</span></span></button>
+    <button class="opt"><span class="m">(<span class="vec">u</span>·∇)<span class="vec">u</span></span></button>
+    <button class="opt"><span class="m">−∇<i>p</i>/<i>ρ</i></span></button>
+  </div>
+  <p class="why">The convective term multiplies velocity by its own gradient. Every other term is linear in <b>u</b>.</p>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q"><b>Q2</b>What does <span class="m">∇·<span class="vec">u</span> = 0</span> express?</p>
+  <div class="opts">
+    <button class="opt">Fluid volume is conserved</button>
+    <button class="opt">Pressure is constant everywhere</button>
+    <button class="opt">Viscosity has no effect</button>
+    <button class="opt">Velocity never changes direction</button>
+  </div>
+  <p class="why">Zero divergence means equal inflow and outflow for every small volume. For constant density, that is mass conservation.</p>
+</div>
+
+<div class="quiz" data-answer="3">
+  <p class="q"><b>Q3</b>Physically, the term <span class="m"><i>ν</i>∇²<span class="vec">u</span></span> describes…</p>
+  <div class="opts">
+    <button class="opt">local acceleration from velocity changing in time</button>
+    <button class="opt">fluid pushed toward regions of lower pressure</button>
+    <button class="opt">momentum carried along by the moving flow</button>
+    <button class="opt">velocity differences smoothed out by molecular friction</button>
+  </div>
+  <p class="why">The Laplacian compares a point with its neighbours. Viscosity diffuses those differences away, much as heat spreads.</p>
+</div>
+
+<div class="quiz" data-answer="1">
+  <p class="q"><b>Q4</b>An airliner wing has a very high Reynolds number. That means…</p>
+  <div class="opts">
+    <button class="opt">the convective term vanishes from the equations</button>
+    <button class="opt">viscous effects matter mainly in boundary layers</button>
+    <button class="opt">the pressure gradient becomes completely negligible here</button>
+    <button class="opt">the flow stays smooth and perfectly laminar</button>
+  </div>
+  <p class="why">Re = inertia / viscous. When it is large, viscosity only competes where velocity gradients are steep, i.e. near walls.</p>
+</div>
+
+<div class="quiz" data-answer="2">
+  <p class="q"><b>Q5</b>Delete the viscous term entirely and you get…</p>
+  <div class="opts">
+    <button class="opt">the Stokes equations</button>
+    <button class="opt">the Laplace equation</button>
+    <button class="opt">the Euler equations</button>
+    <button class="opt">the Bernoulli equation</button>
+  </div>
+  <p class="why">Euler = inviscid Navier-Stokes. Stokes is the opposite case: keep viscosity, drop convection.</p>
+</div>
+
+<div class="quiz" data-answer="0">
+  <p class="q"><b>Q6</b>The Millennium Prize problem asks…</p>
+  <div class="opts">
+    <button class="opt">whether smooth solutions can develop a singularity</button>
+    <button class="opt">whether turbulence can be simulated on computers</button>
+    <button class="opt">whether the equations match wind tunnel data</button>
+    <button class="opt">whether viscosity can be measured very precisely</button>
+  </div>
+  <p class="why">It is a question about the mathematics: whether smooth solutions exist globally or can blow up. It is not about simulation or experiment. This matters when you read "AI solved Navier-Stokes" headlines.</p>
+</div>
+
+<p class="score" data-quiz-score></p>
+
+<h2>5 · The real test: write it from memory</h2>
+<p>Take a sheet of paper. Without looking, write both incompressible equations and label each term. Then open the answer and tick what you got.</p>
+<details>
+  <summary>Show the answer</summary>
+  <div class="eq"><span class="m"><span class="c1">∂<span class="vec">u</span>/∂<i>t</i></span> + <span class="c2">(<span class="vec">u</span>·∇)<span class="vec">u</span></span> = <span class="c3">−∇<i>p</i>/<i>ρ</i></span> + <span class="c4"><i>ν</i>∇²<span class="vec">u</span></span> + <span class="c5"><span class="vec">f</span></span>,&nbsp;&nbsp; ∇·<span class="vec">u</span> = 0</span></div>
+  <div class="checklist">
+    <label><input type="checkbox"> Unsteady term, labelled</label>
+    <label><input type="checkbox"> Convective term, labelled "nonlinear"</label>
+    <label><input type="checkbox"> Pressure gradient with the minus sign</label>
+    <label><input type="checkbox"> Viscous term with ν and ∇²</label>
+    <label><input type="checkbox"> Continuity: ∇·u = 0</label>
+  </div>
+</details>
+<p class="meta">Missed one? That's the point. Struggling to recall is what makes it stick. We'll come back to this in the next lesson before moving on.</p>
+
+<h2>Read next</h2>
+<p><b>Primary source:</b> NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/BGH/nseqs.html">"Navier-Stokes Equations"</a> (Beginner's Guide to Aeronautics). It's one page, from an aero point of view, and shows the full compressible form you'll have seen at university. Notice how much simpler today's incompressible version is.</p>
+<p>Quick reference: <a href="../reference/ns-cheat-sheet.html">Navier-Stokes cheat sheet</a></p>
+
+<div class="ask">
+  <b>Questions?</b> Ask me, your teacher, in the chat. For example: "Why does pressure have no equation of its own?" or "Show me where the convective term comes from." Anything unclear is worth asking.
+</div>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li id="s1">C. Wassgren, <a href="https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/IntroductionToNavierStokes_LectureNotes.pdf">Introduction to the Navier-Stokes equations</a>, Purdue ME 308 lecture notes.</li>
+  <li id="s2">C. Fefferman, <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Existence and smoothness of the Navier-Stokes equation</a>, Clay Mathematics Institute official problem description.</li>
+  <li id="s3">NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/BGH/nseqs.html">Navier-Stokes Equations</a>, Beginner's Guide to Aeronautics.</li>
+  <li id="s4">Google DeepMind and collaborators, <a href="https://arxiv.org/abs/2509.14185">Discovery of Unstable Singularities</a>, arXiv:2509.14185 (2025): AI-assisted search for singularities in Euler and related equations.</li>
+  <li id="s5">Quanta Magazine, <a href="https://www.quantamagazine.org/computer-helps-prove-long-sought-fluid-equation-singularity-20221116/">Computer helps prove long-sought fluid equation singularity</a> (2022): Hou and Chen's result on the 3D Euler equations.</li>
+</ol>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
